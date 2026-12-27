@@ -1,0 +1,36 @@
+/* neox: technology, personal. NeoX Display and Text 1.4 (X Fusor Design Labs) cover English and
+   20,941 Chinese characters in one design. NeoX Mono is English only.
+
+   LICENSE: the font files say "All rights reserved" and no license was found. This file therefore
+   uses the copy installed on the computer (local()) and falls back to Plex for everyone else.
+   Do not add NeoX files to this folder. See docs/type.md#neox before shipping it on a site. */
+@import url('./plex.css');
+
+@font-face { font-family: 'Endless NeoX Display'; src: local('NeoX Display 1.4 Regular'), local('NeoXDisplay1.4-Regular'); font-weight: 400; }
+@font-face { font-family: 'Endless NeoX Display'; src: local('NeoX Display 1.4 Medium'), local('NeoXDisplay1.4-Medium'); font-weight: 500; }
+@font-face { font-family: 'Endless NeoX Display'; src: local('NeoX Display 1.4 Bold'), local('NeoXDisplay1.4-Bold'); font-weight: 600 700; }
+@font-face { font-family: 'Endless NeoX Text'; src: local('NeoX Text 1.4 Regular'), local('NeoXText1.4-Regular'); font-weight: 400; }
+@font-face { font-family: 'Endless NeoX Text'; src: local('NeoX Text 1.4 Medium'), local('NeoXText1.4-Medium'); font-weight: 500; }
+@font-face { font-family: 'Endless NeoX Text'; src: local('NeoX Text 1.4 Bold'), local('NeoXText1.4-Bold'); font-weight: 600 700; }
+@font-face { font-family: 'Endless NeoX Mono'; src: local('NeoX Mono 1.4 Regular'), local('NeoXMono1.4-Regular'); font-weight: 400; }
+
+/* NeoX draws quotes and apostrophes full width, which breaks English ("it’s").
+   This face leads the English stack; Chinese text skips it. */
+@font-face { font-family: 'Endless NeoX English Punct'; src: url('./latin/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; size-adjust: 105%; unicode-range: U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: 'Endless NeoX English Punct'; src: url('./latin/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); font-weight: 500 700; size-adjust: 105%; unicode-range: U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+
+[data-type='neox'] {
+  --latin-title: 'Endless NeoX English Punct', 'Endless NeoX Display', 'Endless Plex Sans';
+  --latin-read: 'Endless NeoX English Punct', 'Endless NeoX Text', 'Endless Plex Sans';
+  --latin-read-in-han: 'Endless NeoX Text', 'Endless Plex Sans';
+  --latin-ui: 'Endless NeoX English Punct', 'Endless NeoX Text', 'Endless Plex Sans';
+  --latin-data: 'Endless NeoX Mono', 'Endless Plex Mono';
+  --han-title: 'Endless NeoX Display', 'IBM Plex Sans SC', 'PingFang SC';
+  --han-read: 'Endless NeoX Text', 'IBM Plex Sans SC', 'PingFang SC';
+  --han-ui: 'Endless NeoX Text', 'IBM Plex Sans SC', 'PingFang SC';
+  --punct-serif: 'Endless Punct Plex'; --punct-sans: 'Endless Punct Plex';
+  --generic-title: sans-serif; --generic-read: sans-serif;
+  --title-weight-en: 500; --title-weight-zh: 500; --title-axes: normal;
+  --read-weight-en: 400; --read-weight-zh: 400;
+  --word-space-en: 0.14em; /* NeoX word spaces are too narrow for running English */
+}

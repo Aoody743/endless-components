@@ -1,0 +1,19 @@
+/* Color set: dusk
+   From: twenty minutes after sunset. Blue haze, then indigo, with one band of orange left.
+   Good for: evening use, music, clubs. The danger color leans pink so it never looks like the accent. */
+
+[data-color='dusk'] {
+  --bg: light-dark(#EEF1F8, #23284A);
+  --surface: light-dark(#E2E7F2, #2E3459);
+  --text: light-dark(#171A33, #F1EEF6);
+  --text-2: light-dark(#474C6B, #CBCBE2);
+  --muted: light-dark(#5A5F7E, #ACAECF);
+  --line: light-dark(#D2D9E8, #3E4570);
+  --line-strong: light-dark(#747B9A, #8A90BC);
+  --accent: light-dark(#9A3A08, #FFB56B);
+  --on-accent: light-dark(#FFFFFF, #23284A);
+  --selection: light-dark(#F6D2B8, #6B4A4F);
+  --good: light-dark(#22603F, #9ADBB0);
+  --warn: light-dark(#6B4A00, #F5DC8A);
+  --danger: light-dark(#A31F45, #FFA6B8);
+}

@@ -1,0 +1,19 @@
+/* Color set: ink
+   From: Chinese ink on white paper, and the ink stone itself. The accent is thinned ink; the text is full black.
+   Good for: writing, portfolios, photos that must own all the color. */
+
+[data-color='ink'] {
+  --bg: light-dark(#FFFFFF, #151617);
+  --surface: light-dark(#F3F3F2, #202224);
+  --text: light-dark(#0F0F0F, #EDEEEE);
+  --text-2: light-dark(#4A4A49, #C3C6C8);
+  --muted: light-dark(#696968, #9A9EA1);
+  --line: light-dark(#E3E3E1, #303336);
+  --line-strong: light-dark(#828280, #7C8084);
+  --accent: light-dark(#4A4E52, #B4B9BD);
+  --on-accent: light-dark(#FFFFFF, #151617);
+  --selection: light-dark(#DCDDDD, #3E4347);
+  --good: light-dark(#2C6B4F, #9ADBB0);
+  --warn: light-dark(#7A5400, #F0C674);
+  --danger: light-dark(#B0382F, #FFB0A3);
+}

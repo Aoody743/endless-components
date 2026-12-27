@@ -1,0 +1,26 @@
+/* Theme: radio (example)
+   For: a radio club that logs contacts and reads schedules, often at a desk at night
+   Signature: a tuning scale of fine ticks along the top edge of the page
+   Font set: neox */
+
+[data-theme='radio'] {
+  --bg: light-dark(#F0F4EA, #161C36);
+  --surface: light-dark(#E2E9D8, #212948);
+  --text: light-dark(#1A2138, #E9ECFA);
+  --text-2: light-dark(#434B66, #C0C7E6);
+  --muted: light-dark(#5A6178, #9AA4CC);
+  --line: light-dark(#CDD6C1, #333D63);
+  --line-strong: light-dark(#737C70, #7480AD);
+  --accent: light-dark(#2F3E9E, #A9B8FF);
+  --on-accent: light-dark(#FFFFFF, #161C36);
+  --selection: light-dark(#CFD5F5, #38447A);
+
+  --row-pad: 9px;
+}
+
+[data-theme='radio'] body::before {
+  content: '';
+  display: block;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--text) 0 1px, transparent 1px 12px);
+}

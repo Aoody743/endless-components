@@ -1,0 +1,150 @@
+/* Endless buttons.
+   A project picks one style for its main buttons: put data-button on <html>. A single button may carry its own data-button.
+     water  liquid rises inside a solid block (the default)
+     seal   a stamp: worn ink that turns solid
+     brush  one stroke of a wide brush
+     line   large type over a heavy moving line
+     gauge  an instrument panel whose ticks light up
+   Every style has the same states: rest, hover, press, data-busy, data-done, disabled. */
+@import url('./shapes.css');
+
+/* ---------- Action: what all five styles share ---------- */
+.action {
+  --fill: var(--accent); --on-fill: var(--on-accent);
+  --water: color-mix(in srgb, var(--fill) 45%, var(--text));
+  --sink: 0px;
+  position: relative; isolation: isolate;
+  display: inline-grid; align-items: center;
+  min-width: 248px; min-height: 64px; padding: 0 var(--space-5);
+  border: 0; border-radius: var(--radius); background: none; color: var(--on-fill);
+  font: var(--title-weight) 20px/1.2 var(--font-title); font-variation-settings: var(--title-axes);
+  text-align: start; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 140ms var(--ease-buoy);
+}
+.action.danger { --fill: var(--danger); }
+.action.small { min-width: 0; min-height: 44px; padding-inline: var(--space-4); font-size: 16px; }
+.action::before, .action::after { position: absolute; z-index: -1; pointer-events: none; }
+.action:active { transform: scale(0.985); }
+
+/* Labels: the first is the normal one; .busy and .done take its place. */
+.action > * { grid-area: 1 / 1; transform: translateY(var(--sink)); transition: opacity var(--dur-state) ease-out, transform 300ms var(--ease-buoy); }
+.action > :is(.busy, .done), .action:is([data-busy], [data-done]) > * { opacity: 0; transform: translateY(12px); }
+.action:is([data-busy], [data-done]) > :not(.busy, .done) { transform: translateY(-12px); }
+.action[data-busy] > .busy, .action[data-done]:not([data-busy]) > .done { opacity: 1; transform: translateY(var(--sink)); }
+.action[data-busy] { cursor: progress; }
+
+/* ---------- water ---------- */
+:root:not([data-button]) .action:not([data-button]), :root[data-button='water'] .action:not([data-button]), .action[data-button='water'] {
+  overflow: hidden; padding-bottom: 6px; background: var(--fill);
+  &::before {
+    content: ''; left: 0; right: -160px; top: 100%; height: calc(100% + 10px); background: var(--water);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240'%3E%3Cpath d='M0 4C29 4 51 1 80 1S131 7 160 4V240H0Z'/%3E%3C/svg%3E") 0 0 / 160px 240px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240'%3E%3Cpath d='M0 4C29 4 51 1 80 1S131 7 160 4V240H0Z'/%3E%3C/svg%3E") 0 0 / 160px 240px repeat-x;
+    transform: translate(0, -10px); transition: transform 650ms var(--ease-buoy);
+  }
+  &.small { padding-bottom: 4px; }
+  &.small::before { transform: translate(0, -7px); }
+  /* The label rests above the water line and settles to the middle once the block is full. */
+  &:is(:active, [data-done]) { --sink: 3px; }
+  &:is(:active, [data-done])::before { transform: translate(-160px, -100%); }
+  @media (hover: hover) { &:hover { --sink: 3px; } &:hover::before { transform: translate(-160px, -100%); } }
+  &[data-busy] { --sink: 3px; }
+  &[data-busy]::before { transform: translate(0, -52%); animation: action-swell 1.8s linear infinite; }
+}
+@keyframes action-swell { from { transform: translate(0, -52%); } to { transform: translate(-160px, -52%); } }
+
+/* ---------- seal ---------- */
+:root[data-button='seal'] .action:not([data-button]), .action[data-button='seal'] {
+  min-width: 200px;
+  &::before, &::after { content: ''; inset: 0; background: var(--fill); }
+  &::before { -webkit-mask: var(--shape-seal-worn) center / 100% 100% no-repeat; mask: var(--shape-seal-worn) center / 100% 100% no-repeat; }
+  &::after { -webkit-mask: var(--shape-seal-full) center / 100% 100% no-repeat; mask: var(--shape-seal-full) center / 100% 100% no-repeat; background: var(--water); opacity: 0; transition: opacity 160ms ease-out; }
+  &.small { min-width: 0; }
+  &:active { transform: scale(0.955); }
+  &:is(:active, [data-done])::after { opacity: 1; }
+  @media (hover: hover) { &:hover::after { opacity: 1; } }
+  &[data-busy]::after { animation: action-ink 900ms var(--ease-inout) infinite alternate; }
+}
+@keyframes action-ink { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- brush ---------- */
+:root[data-button='brush'] .action:not([data-button]), .action[data-button='brush'] {
+  padding-inline: 28px 64px;
+  &::before, &::after { content: ''; inset: 0; background: var(--fill); -webkit-mask: var(--shape-brush) center / 100% 100% no-repeat; mask: var(--shape-brush) center / 100% 100% no-repeat; }
+  &::after { background: var(--water); clip-path: inset(0 100% 0 0); transition: clip-path 420ms var(--ease-buoy); }
+  &.small { padding-inline: 20px 40px; }
+  &:is(:active, [data-done])::after { clip-path: inset(0); }
+  @media (hover: hover) { &:hover::after { clip-path: inset(0); } }
+  &[data-busy]::after { animation: action-stroke 1.3s var(--ease-inout) infinite; }
+}
+@keyframes action-stroke { 0% { clip-path: inset(0 100% 0 0); } 60%, 70% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
+
+/* ---------- line ---------- */
+:root[data-button='line'] .action:not([data-button]), .action[data-button='line'] {
+  min-width: 0; padding: 0 0 14px; color: var(--text); font-size: 32px; overflow: hidden;
+  &::before, &::after { content: ''; left: 0; right: 0; bottom: 6px; height: 4px; background: var(--fill); transition: transform 320ms var(--ease-buoy); }
+  &::before { transform-origin: right; }
+  &::after { transform: scaleX(0); transform-origin: left; }
+  &.small { padding-bottom: 8px; font-size: 21px; }
+  &.small::before, &.small::after { bottom: 4px; height: 3px; }
+  &.danger { color: var(--danger); }
+  &:active { transform: none; color: var(--fill); }
+  &[data-done]::before { transform: scaleX(0); }
+  &[data-done]::after { transform: none; transition-delay: 110ms; }
+  @media (hover: hover) { &:hover::before { transform: scaleX(0); } &:hover::after { transform: none; transition-delay: 110ms; } }
+  &[data-busy]::before { animation: action-leave 1.2s var(--ease-inout) infinite; }
+  &[data-busy]::after { animation: action-enter 1.2s var(--ease-inout) infinite; }
+}
+@keyframes action-leave { 0% { transform: none; } 50%, 100% { transform: scaleX(0); } }
+@keyframes action-enter { 0%, 40% { transform: scaleX(0); } 90%, 100% { transform: none; } }
+
+/* ---------- gauge ---------- */
+:root[data-button='gauge'] .action:not([data-button]), .action[data-button='gauge'] {
+  --ground: var(--text); --needle: var(--bg);
+  overflow: hidden; padding-bottom: 14px; background: var(--ground); color: var(--needle);
+  &.danger { --ground: var(--danger); --needle: var(--on-accent); }
+  &::before, &::after { content: ''; left: var(--space-5); right: var(--space-5); bottom: 0; height: 9px; background: repeating-linear-gradient(90deg, var(--needle) 0 1px, transparent 1px 8px); }
+  &::before { opacity: 0.45; }
+  &::after { height: 16px; background: repeating-linear-gradient(90deg, var(--needle) 0 2px, transparent 2px 8px); clip-path: inset(0 100% 0 0); transition: clip-path 420ms var(--ease-buoy); }
+  &.small { padding-bottom: 10px; }
+  &.small::before, &.small::after { left: var(--space-4); right: var(--space-4); height: 6px; }
+  &.small::after { height: 9px; }
+  &:is(:active, [data-done])::after { clip-path: inset(0); }
+  @media (hover: hover) { &:hover::after { clip-path: inset(0); } }
+  &[data-busy]::after { animation: action-stroke 1.3s linear infinite; }
+}
+
+/* ---------- Unavailable, in every style ---------- */
+:root:root:root .action:is(:disabled, [aria-disabled='true']):not([data-busy]) { /* repeated :root outranks the styles above */
+  background: var(--surface); color: var(--muted); cursor: not-allowed; transform: none;
+  &::before, &::after { display: none; }
+}
+
+/* ---------- Quiet: every other button with words ---------- */
+.quiet {
+  --fill: var(--accent);
+  position: relative; min-height: 44px; padding: 10px 0 12px; border: 0; border-radius: 0; background: none; color: var(--text); text-align: start;
+  font: var(--title-weight) 18px/1.2 var(--font-title); font-variation-settings: var(--title-axes); cursor: pointer;
+ text-decoration: none; }
+.quiet.small { font: 500 var(--size-ui)/1.2 var(--font-ui); }
+.quiet.danger { --fill: var(--danger); color: var(--danger); }
+.quiet::before, .quiet::after, .icon::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--line-strong); }
+.quiet::after, .icon::after { height: 2px; background: var(--fill); transform: scaleX(0); transform-origin: left; transition: transform 280ms var(--ease-buoy); }
+.quiet:active { color: var(--fill); }
+.quiet:active::after, .quiet[aria-pressed='true']::after { transform: none; }
+.quiet:is(:disabled, [aria-disabled='true']) { color: var(--muted); cursor: not-allowed; }
+.quiet:is(:disabled, [aria-disabled='true'])::before { height: 0; background: none; border-bottom: 1px dotted var(--line-strong); }
+.quiet:is(:disabled, [aria-disabled='true'])::after { display: none; }
+
+/* ---------- Icon: a square touch area around a drawn mark. Always give it an aria-label. ---------- */
+.icon {
+  --fill: var(--accent);
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); cursor: pointer;
+}
+.icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }
+.icon::after { left: 8px; right: 8px; bottom: 3px; }
+.icon.danger { --fill: var(--danger); color: var(--danger); }
+.icon:active { color: var(--fill); }
+.icon:active::after, .icon[aria-pressed='true']::after { transform: none; }
+.icon:is(:disabled, [aria-disabled='true']) { color: var(--line-strong); cursor: not-allowed; }
+.icon:is(:disabled, [aria-disabled='true'])::after { display: none; }
+@media (hover: hover) { :is(.quiet, .icon):hover::after { transform: none; } }

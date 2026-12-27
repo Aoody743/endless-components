@@ -1,0 +1,19 @@
+/* Color set: coral
+   From: a reef in daylight, and the same reef by torch light in navy water.
+   Good for: people, events, food, anything warm. The danger color leans orange so it never looks like the accent. */
+
+[data-color='coral'] {
+  --bg: light-dark(#FFFFFF, #10243F);
+  --surface: light-dark(#FBF1EF, #183152);
+  --text: light-dark(#1E1416, #F3EDEB);
+  --text-2: light-dark(#5C4A4D, #CFC7CB);
+  --muted: light-dark(#746063, #A9A9B8);
+  --line: light-dark(#F0E2E0, #29436A);
+  --line-strong: light-dark(#927D7C, #7C8FAF);
+  --accent: light-dark(#B62B4E, #FFA3B5);
+  --on-accent: light-dark(#FFFFFF, #10243F);
+  --selection: light-dark(#FAD9DC, #5B3A52);
+  --good: light-dark(#2C6B4F, #9ADBB0);
+  --warn: light-dark(#7A5400, #F0D48A);
+  --danger: light-dark(#9C3B00, #FF9C6E);
+}

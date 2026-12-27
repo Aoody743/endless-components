@@ -1,0 +1,24 @@
+/* sea (default): for reading. Fraunces, Crimson Pro, Figtree, Plex Mono with Noto Serif SC and Noto Sans SC. All OFL.
+   size-adjust = x-height of the Chinese font's own Latin / x-height of this font. */
+@import url('./punct.css');
+@import url('../node_modules/@fontsource-variable/noto-serif-sc/index.css');
+@import url('../node_modules/@fontsource-variable/noto-sans-sc/index.css');
+
+@font-face { font-family: 'Endless Fraunces'; src: url('./latin/fraunces-latin-full-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: 'Endless Crimson'; src: url('./latin/crimson-pro-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; font-display: swap; size-adjust: 121%; }
+@font-face { font-family: 'Endless Crimson'; src: url('./latin/crimson-pro-latin-wght-italic.woff2') format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; size-adjust: 121%; }
+/* English inside Chinese text: weight 340 matches the stroke of Noto Serif SC 400. */
+@font-face { font-family: 'Endless Crimson in Han'; src: url('./latin/crimson-pro-in-han-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; size-adjust: 121%; }
+@font-face { font-family: 'Endless Crimson in Han'; src: url('./latin/crimson-pro-in-han-bold.woff2') format('woff2'); font-weight: 600 700; font-display: swap; size-adjust: 121%; }
+@font-face { font-family: 'Endless Figtree'; src: url('./latin/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Endless Plex Mono'; src: url('./latin/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+[data-type='sea'] {
+  --latin-title: 'Endless Fraunces'; --latin-read: 'Endless Crimson'; --latin-read-in-han: 'Endless Crimson in Han'; --latin-ui: 'Endless Figtree'; --latin-data: 'Endless Plex Mono';
+  --han-title: 'Noto Serif SC Variable', 'Songti SC'; --han-read: 'Noto Serif SC Variable', 'Songti SC'; --han-ui: 'Noto Sans SC Variable', 'PingFang SC';
+  --punct-serif: 'Endless Punct Serif'; --punct-sans: 'Endless Punct Sans';
+  --generic-title: serif; --generic-read: serif;
+  --title-weight-en: 640; --title-weight-zh: 700; --title-axes: 'SOFT' 100, 'WONK' 0;
+  --read-weight-en: 480; --read-weight-zh: 400;
+  --word-space-en: 0;
+}

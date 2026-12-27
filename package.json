@@ -1,0 +1,36 @@
+{
+  "name": "endless-components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "node scripts/build-sample.mjs",
+    "site": "node site/build.mjs",
+    "site:preview": "python3 -m http.server 4744 --bind 127.0.0.1 --directory site/dist",
+    "preview": "python3 -m http.server 4743 --bind 127.0.0.1",
+    "check": "node scripts/check.mjs",
+    "lint:design": "design.md lint DESIGN.md"
+  },
+  "dependencies": {
+    "@chinese-fonts/zqfs": "^3.0.0",
+    "@fontsource-variable/crimson-pro": "^6.0.1",
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/fraunces": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource-variable/noto-sans-sc": "^6.0.0",
+    "@fontsource-variable/noto-serif-sc": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/ibm-plex-sans-sc": "^6.0.0",
+    "@fontsource/smiley-sans": "^6.0.0"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.5.0"
+  },
+  "homepage": "https://aoody743.github.io/endless-components/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aoody743/endless-components.git"
+  }
+}

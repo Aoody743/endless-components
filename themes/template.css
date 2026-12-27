@@ -1,0 +1,23 @@
+/* Theme: <name>
+   For: <who uses it, and what they do there>
+   Signature: <the one idea only this theme has, and where it appears>
+   Font set: <sea | neox | plex | poster | letter>
+
+   Copy this file, rename the selector, keep only the lines you change.
+   Then run: npm run check */
+
+[data-theme='name'] {
+  --bg: light-dark(#FFFFFF, #0B2F37);
+  --surface: light-dark(#F4F7F7, #10404A);
+  --text: light-dark(#111517, #E4F2F0);
+  --text-2: light-dark(#4A5558, #B5D3D1);
+  --muted: light-dark(#647073, #8DB6B6);
+  --line: light-dark(#E4E9EA, #1E4F59);
+  --line-strong: light-dark(#7F8C8F, #6E9A9C);
+  --accent: light-dark(#0B5F73, #8FE3D6);
+  --on-accent: light-dark(#FFFFFF, #0B2F37);
+  --selection: light-dark(#D5EEF0, #1F5C66);
+
+  --radius: 0;
+  --row-pad: 14px;
+}

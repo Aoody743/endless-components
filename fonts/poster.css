@@ -1,0 +1,18 @@
+/* poster: events, clubs, food and shops. Smiley Sans for titles, Familjen Grotesk with Noto Sans SC for text. All OFL.
+   Smiley Sans draws English and Chinese with one hand, narrow and leaning forward. It has one weight, so never make it bold. */
+@import url('./punct.css');
+@import url('../node_modules/@fontsource/smiley-sans/index.css');
+@import url('../node_modules/@fontsource-variable/noto-sans-sc/index.css');
+
+@font-face { font-family: 'Endless Familjen'; src: url('./latin/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; size-adjust: 106%; }
+@font-face { font-family: 'Endless Plex Mono'; src: url('./latin/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+[data-type='poster'] {
+  --latin-title: 'Smiley Sans'; --latin-read: 'Endless Familjen'; --latin-read-in-han: 'Endless Familjen'; --latin-ui: 'Endless Familjen'; --latin-data: 'Endless Plex Mono';
+  --han-title: 'Smiley Sans', 'Noto Sans SC Variable', 'PingFang SC'; --han-read: 'Noto Sans SC Variable', 'PingFang SC'; --han-ui: 'Noto Sans SC Variable', 'PingFang SC';
+  --punct-serif: 'Endless Punct Sans'; --punct-sans: 'Endless Punct Sans';
+  --generic-title: sans-serif; --generic-read: sans-serif;
+  --title-weight-en: 400; --title-weight-zh: 400; --title-axes: normal;
+  --read-weight-en: 400; --read-weight-zh: 400;
+  --word-space-en: 0;
+}

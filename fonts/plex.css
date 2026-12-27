@@ -1,0 +1,20 @@
+/* plex: technology, open license. IBM Plex Sans, Plex Sans SC and Plex Mono are one family across both languages. All OFL. */
+@import url('./punct.css');
+@import url('../node_modules/@fontsource/ibm-plex-sans-sc/400.css');
+@import url('../node_modules/@fontsource/ibm-plex-sans-sc/500.css');
+@import url('../node_modules/@fontsource/ibm-plex-sans-sc/600.css');
+
+@font-face { font-family: 'Endless Plex Sans'; src: url('./latin/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Endless Plex Sans'; src: url('./latin/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Endless Plex Sans'; src: url('./latin/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600 700; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Endless Plex Mono'; src: url('./latin/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+[data-type='plex'] {
+  --latin-title: 'Endless Plex Sans'; --latin-read: 'Endless Plex Sans'; --latin-read-in-han: 'Endless Plex Sans'; --latin-ui: 'Endless Plex Sans'; --latin-data: 'Endless Plex Mono';
+  --han-title: 'IBM Plex Sans SC', 'PingFang SC'; --han-read: 'IBM Plex Sans SC', 'PingFang SC'; --han-ui: 'IBM Plex Sans SC', 'PingFang SC';
+  --punct-serif: 'Endless Punct Plex'; --punct-sans: 'Endless Punct Plex';
+  --generic-title: sans-serif; --generic-read: sans-serif;
+  --title-weight-en: 600; --title-weight-zh: 600; --title-axes: normal;
+  --read-weight-en: 400; --read-weight-zh: 400;
+  --word-space-en: 0;
+}

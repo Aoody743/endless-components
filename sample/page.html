@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-type="sea">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endless sample: dive log</title>
+<link rel="icon" href="data:,">
+<script>
+  const root = document.documentElement;
+  const store = { get(k) { try { return localStorage.getItem('endless-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('endless-' + k, v); } catch {} } };
+  const setLang = (l) => { root.dataset.lang = l; root.lang = l === 'zh' ? 'zh-Hans' : 'en'; };
+  setLang(store.get('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+  root.dataset.type = [store.get('type')].find((t) => ['sea', 'neox', 'plex', 'poster', 'letter'].includes(t)) || 'sea';
+  root.dataset.color = store.get('color') || 'deep';
+  root.dataset.button = store.get('button') || 'water';
+  if (root.dataset.color === 'radio') root.dataset.theme = 'radio';
+  if (store.get('mode')) root.dataset.mode = store.get('mode');
+</script>
+<link rel="stylesheet" href="tokens/base.css">
+<link rel="stylesheet" href="fonts/sea.css">
+<link rel="stylesheet" href="fonts/neox.css">
+<link rel="stylesheet" href="fonts/poster.css">
+<link rel="stylesheet" href="fonts/letter.css">
+<link rel="stylesheet" href="colors/coral.css">
+<link rel="stylesheet" href="colors/kelp.css">
+<link rel="stylesheet" href="colors/sand.css">
+<link rel="stylesheet" href="colors/ink.css">
+<link rel="stylesheet" href="colors/dusk.css">
+<link rel="stylesheet" href="themes/radio.css">
+<link rel="stylesheet" href="components/controls.css">
+<link rel="stylesheet" href="components/buttons.css">
+<link rel="stylesheet" href="components/parts.css">
+<link rel="stylesheet" href="components/page.css">
+<link rel="stylesheet" href="sample/sample.css">
+</head>
+<body>
+<header class="top grid">
+  <a class="brand" href="#top"><span class="t" lang="en">Dive log</span><span class="t" lang="zh-Hans">潜水日志</span></a>
+  <nav data-en-label="Page" data-zh-label="页面">
+    <a href="#dives"><span class="t" lang="en">Dives</span><span class="t" lang="zh-Hans">记录</span></a>
+    <a href="#add"><span class="t" lang="en">Log a dive</span><span class="t" lang="zh-Hans">记一次</span></a>
+    <a href="#colors"><span class="t" lang="en">Colors</span><span class="t" lang="zh-Hans">颜色</span></a>
+    <a href="#buttons"><span class="t" lang="en">Buttons</span><span class="t" lang="zh-Hans">按钮</span></a>
+    <a href="#type"><span class="t" lang="en">Fonts</span><span class="t" lang="zh-Hans">字体</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="opening grid">
+    <h1><span class="t" lang="en">Eleven minutes on the wreck</span><span class="t" lang="zh-Hans">在沉船上的十一分钟</span></h1>
+    <p class="lede"><span class="t" lang="en">The hull comes up out of the blue all at once, and then there is nothing to do but breathe slowly and look.</span><span class="t" lang="zh-Hans">船身忽然从一片蓝里浮出来。接下来没有别的事可做，只要慢慢呼吸，慢慢看。</span></p>
+    <dl class="facts">
+      <div><dt><span class="t" lang="en">Deepest</span><span class="t" lang="zh-Hans">最深</span></dt><dd>14.2&nbsp;<span>m</span></dd></div>
+      <div><dt><span class="t" lang="en">Time</span><span class="t" lang="zh-Hans">时长</span></dt><dd>38&nbsp;<span>min</span></dd></div>
+      <div><dt><span class="t" lang="en">Water</span><span class="t" lang="zh-Hans">水温</span></dt><dd>28&nbsp;<span>°C</span></dd></div>
+    </dl>
+  </div>
+
+  <figure class="photo">
+    <img src="sample/img/wreck.jpg" width="1920" height="1080" data-en-alt="A wreck covered in coral, with a round opening in the hull and fish above it" data-zh-alt="长满珊瑚的沉船，船身上有一个圆形开口，几条鱼从上方游过" alt="">
+    <div class="profile" role="img" data-en-label="Depth over time: down to 14.2 metres at 12 minutes, along the wreck until 23 minutes, then a slow climb with a stop at 5 metres" data-zh-label="深度变化：第 12 分钟到达 14.2 米，沿沉船停留到第 23 分钟，然后缓慢上升，在 5 米处停留">
+      <svg viewBox="0 0 380 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="water" d="M0 0C14 4 26 34 44 52S70 84 86 98 108 140 120 142 150 134 166 137 214 142 230 136 262 96 284 78 312 52 322 50H352C362 48 370 12 380 0Z"/>
+        <path class="path" d="M0 0C14 4 26 34 44 52S70 84 86 98 108 140 120 142 150 134 166 137 214 142 230 136 262 96 284 78 312 52 322 50H352C362 48 370 12 380 0"/>
+      </svg>
+      <span class="mark data" style="left:33%;top:52%"><span class="t" lang="en">14.2 m, the wreck</span><span class="t" lang="zh-Hans">14.2 m，沉船</span></span>
+      <span class="mark data" style="left:84%;top:8%">5 m</span>
+    </div>
+    <figcaption class="data">2026.07.27</figcaption>
+  </figure>
+
+  <article class="essay grid">
+    <p class="aside"><span class="t" lang="en">The photo is a frame from Aoody’s own footage. The story and the dives are sample text.</span><span class="t" lang="zh-Hans">照片取自 Aoody 自己拍的视频，文章和潜水记录是示例。</span></p>
+    <div class="prose type-read">
+      <div class="t" lang="en">
+        <p>You hear the wreck before you understand it. Bubbles catch under the steel, roll along the ribs and let go somewhere behind you. My computer said 14.2&nbsp;metres and 28&nbsp;°C, and I remember thinking those were very small numbers for a place this large.</p>
+        <p>Nobody rushes down here. It isn’t discipline; the water simply won’t allow it. Kick hard and you go almost nowhere. Breathe out, <em>wait</em>, and the whole ship begins to rise past you.</p>
+        <h2>What the coral keeps</h2>
+        <p>Every edge has gone soft. A hatch is now a doorway for damselfish, and the paint has been replaced by something pink that is still alive. My guide drew two characters on her slate, “<span lang="zh-Hans">沉船</span>”, then rubbed out the first one and pointed at the fish. Just a boat, then.</p>
+      </div>
+      <div class="t" lang="zh-Hans">
+        <p>先听见它，然后才看懂它。气泡被钢板接住，沿着船肋一路滚过去，在身后某个地方松开。电脑表上写着14.2米、28°C。我当时想，这么大的一个地方，数字居然这么小。</p>
+        <p>在这里没有人着急。不是因为自律，是水不允许。用力踢，几乎哪儿也去不了；把气吐出来，<em>等一等</em>，整艘船就从你身边慢慢升起来。</p>
+        <h2>珊瑚留下的东西</h2>
+        <p>所有的边都变软了。舱口成了雀鲷的门，油漆换成了一层粉色的、还活着的东西。向导在写字板上写了“沉船”两个字，又把“沉”擦掉，指了指那些鱼。原来只是一艘船。她后来用<span lang="en">English</span>补了一句：“<span lang="en">It’s busy now.</span>”</p>
+      </div>
+      <figure class="plate beside">
+        <button class="look" type="button" data-opens="viewer" data-en-label="See the photo larger" data-zh-label="放大照片"><img src="sample/img/hatch.jpg" width="1000" height="700" data-en-alt="An oval hatch in the hull, dark inside, with pink coral along the edge" data-zh-alt="船身上的椭圆形舱口，里面很暗，边缘长着粉色的珊瑚" alt=""></button>
+        <figcaption><span class="t" lang="en">The hatch at 14 m. The pink is alive; the paint is long gone.</span><span class="t" lang="zh-Hans">14 米处的舱口。粉色的是活的，油漆早就没有了。</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="section grid" id="details">
+    <h2><span class="t" lang="en">This dive</span><span class="t" lang="zh-Hans">这次潜水</span></h2>
+    <div class="body" data-tabs>
+      <div class="tabs" data-en-label="Dive details" data-zh-label="潜水详情"><button><span class="t" lang="en">Conditions</span><span class="t" lang="zh-Hans">海况</span></button><button><span class="t" lang="en">Gear</span><span class="t" lang="zh-Hans">装备</span></button><button><span class="t" lang="en">Settings</span><span class="t" lang="zh-Hans">设置</span></button></div>
+      <div>
+        <dl class="facts four"><div><dt><span class="t" lang="en">Visibility</span><span class="t" lang="zh-Hans">能见度</span></dt><dd>20&nbsp;<span>m</span></dd></div><div><dt><span class="t" lang="en">Water</span><span class="t" lang="zh-Hans">水温</span></dt><dd>28&nbsp;<span>°C</span></dd></div><div><dt><span class="t" lang="en">Current</span><span class="t" lang="zh-Hans">水流</span></dt><dd><span class="t" lang="en">Gentle</span><span class="t" lang="zh-Hans">轻微</span></dd></div><div><dt><span class="t" lang="en">Entered from</span><span class="t" lang="zh-Hans">入水方式</span></dt><dd><span class="t" lang="en">Boat</span><span class="t" lang="zh-Hans">船潜</span></dd></div></dl>
+        <p class="message" data-tone="warn"><strong><span class="t" lang="en">Leave by 3 pm</span><span class="t" lang="zh-Hans">三点前离开</span></strong><span><span class="t" lang="en">The tide turns then, and the swim back to the line gets hard.</span><span class="t" lang="zh-Hans">之后潮水转向，游回下潜绳会很费力。</span></span></p>
+      </div>
+      <div class="gear" hidden><label class="tick"><input type="checkbox" checked><span><span class="t" lang="en">3 mm wetsuit</span><span class="t" lang="zh-Hans">3 毫米湿衣</span></span></label><label class="tick"><input type="checkbox" checked><span><span class="t" lang="en">12 L tank, 200 bar</span><span class="t" lang="zh-Hans">12 升气瓶，200 bar</span></span></label><label class="tick"><input type="checkbox" checked><span><span class="t" lang="en">Torch</span><span class="t" lang="zh-Hans">手电</span></span></label><label class="tick"><input type="checkbox"><span><span class="t" lang="en">Slate and pencil</span><span class="t" lang="zh-Hans">写字板和铅笔</span></span></label></div>
+      <div class="switches" hidden>
+        <label class="switch"><span><b><span class="t" lang="en">Show depth in feet</span><span class="t" lang="zh-Hans">深度用英尺显示</span></b><small><span class="t" lang="en">Changes the list below right away</span><span class="t" lang="zh-Hans">下面的列表会马上改变</span></small></span><span class="state" aria-hidden="true"><span class="on"><span class="t" lang="en">On</span><span class="t" lang="zh-Hans">开</span></span><span class="off"><span class="t" lang="en">Off</span><span class="t" lang="zh-Hans">关</span></span></span><input type="checkbox" role="switch" id="feet"></label>
+        <label class="switch"><span><b><span class="t" lang="en">Remind me to log</span><span class="t" lang="zh-Hans">提醒我写记录</span></b><small><span class="t" lang="en">One hour after a dive ends</span><span class="t" lang="zh-Hans">潜水结束一小时后</span></small></span><span class="state" aria-hidden="true"><span class="on"><span class="t" lang="en">On</span><span class="t" lang="zh-Hans">开</span></span><span class="off"><span class="t" lang="en">Off</span><span class="t" lang="zh-Hans">关</span></span></span><input type="checkbox" role="switch" id="remind" checked></label>
+        <label class="switch"><span><b><span class="t" lang="en">Only I can see this</span><span class="t" lang="zh-Hans">只有我能看见</span></b><small><span class="t" lang="en">Friends see the place, not the notes</span><span class="t" lang="zh-Hans">朋友能看到地点，看不到笔记</span></small></span><span class="state" aria-hidden="true"><span class="on"><span class="t" lang="en">On</span><span class="t" lang="zh-Hans">开</span></span><span class="off"><span class="t" lang="en">Off</span><span class="t" lang="zh-Hans">关</span></span></span><input type="checkbox" role="switch" id="private" checked></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grid" id="dives">
+    <h2><span class="t" lang="en">Your dives</span><span class="t" lang="zh-Hans">你的潜水</span></h2>
+    <div class="body">
+      <div class="search" data-search="table"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M18.400 18.400L31.250 31.250"/></svg><input type="search" autocomplete="off" data-en-label="Search dives" data-zh-label="搜索潜水记录" data-en-placeholder="Search dives" data-zh-placeholder="搜索潜水记录"></div>
+      <table class="table" id="table" data-sort>
+        <thead><tr><th scope="col"><button type="button"><span class="t" lang="en">Place</span><span class="t" lang="zh-Hans">地点</span></button></th><th scope="col" aria-sort="descending" data-first="descending"><button type="button"><span class="t" lang="en">Date</span><span class="t" lang="zh-Hans">日期</span></button></th><th scope="col" data-first="descending"><button type="button"><span class="t" lang="en">Depth</span><span class="t" lang="zh-Hans">深度</span></button></th><th scope="col" data-first="descending"><button type="button"><span class="t" lang="en">Time</span><span class="t" lang="zh-Hans">时长</span></button></th><th scope="col"><span class="sr"><span class="t" lang="en">Actions</span><span class="t" lang="zh-Hans">操作</span></span></th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+      <p class="nothing" data-nothing-for="table" hidden><span class="t" lang="en">No dive matches “<span data-query></span>”.</span><span class="t" lang="zh-Hans">没有找到“<span data-query></span>”。</span><button class="quiet" type="button" data-clear><span class="t" lang="en">Show all</span><span class="t" lang="zh-Hans">显示全部</span></button></p>
+      <p class="nothing" id="empty" hidden><span class="t" lang="en">No dives here yet.</span><span class="t" lang="zh-Hans">这里还没有潜水记录。</span><a class="quiet" href="#add"><span class="t" lang="en">Log the first one</span><span class="t" lang="zh-Hans">记下第一次</span></a></p>
+      <p class="after"><button class="quiet small danger" type="button" id="clear"><span class="t" lang="en">Clear the whole log</span><span class="t" lang="zh-Hans">清空全部记录</span></button></p>
+    </div>
+  </section>
+
+  <section class="section grid" id="add">
+    <h2><span class="t" lang="en">Log a dive</span><span class="t" lang="zh-Hans">记一次潜水</span></h2>
+    <form class="body" id="form" novalidate>
+      <div class="field wide">
+        <label class="field-label" for="site"><span class="t" lang="en">Place</span><span class="t" lang="zh-Hans">地点</span></label>
+        <input class="write" id="site" type="text" autocomplete="off" aria-describedby="site-hint" data-en-placeholder="A name you’ll remember it by" data-zh-placeholder="写一个以后能想起来的名字">
+        <p class="hint" id="site-hint" data-tone="danger" aria-live="polite"></p>
+      </div>
+      <div class="field" data-date data-max="today">
+        <span class="field-label"><span class="t" lang="en">Date</span><span class="t" lang="zh-Hans">日期</span></span>
+        <input type="hidden" id="date" name="date">
+      </div>
+      <div class="field" data-pick>
+        <span class="field-label"><span class="t" lang="en">What you wore</span><span class="t" lang="zh-Hans">穿着</span></span>
+        <input type="hidden" id="suit" name="suit" value="3">
+        <ul>
+          <li data-value="none"><span class="name"><span class="t" lang="en">Swimwear</span><span class="t" lang="zh-Hans">泳衣</span></span><span class=note><span class="t" lang="en">28 °C and up</span><span class="t" lang="zh-Hans">28 °C 以上</span></span></li>
+          <li data-value="3"><span class="name"><span class="t" lang="en">3 mm wetsuit</span><span class="t" lang="zh-Hans">3 毫米湿衣</span></span><span class=note><span class="t" lang="en">24–28 °C</span><span class="t" lang="zh-Hans">24–28 °C</span></span></li>
+          <li data-value="5"><span class="name"><span class="t" lang="en">5 mm wetsuit</span><span class="t" lang="zh-Hans">5 毫米湿衣</span></span><span class=note><span class="t" lang="en">18–24 °C</span><span class="t" lang="zh-Hans">18–24 °C</span></span></li>
+          <li data-value="7"><span class="name"><span class="t" lang="en">7 mm wetsuit</span><span class="t" lang="zh-Hans">7 毫米湿衣</span></span><span class=note><span class="t" lang="en">10–18 °C</span><span class="t" lang="zh-Hans">10–18 °C</span></span></li>
+          <li data-value="dry"><span class="name"><span class="t" lang="en">Drysuit</span><span class="t" lang="zh-Hans">干衣</span></span><span class=note><span class="t" lang="en">Below 10 °C</span><span class="t" lang="zh-Hans">10 °C 以下</span></span></li>
+        </ul>
+      </div>
+      <div class="ruler wide" data-ruler data-min="0" data-max="40" data-step="0.1" data-minor="1" data-major="10" data-limit="18">
+        <label class="field-label" for="depth"><span class="t" lang="en">Deepest point</span><span class="t" lang="zh-Hans">最大深度</span></label>
+        <p class="ruler-value"><input id="depth" type="text" inputmode="decimal" autocomplete="off" value="12.0" aria-describedby="depth-hint"><span>m</span></p>
+        <p class="hint" id="depth-hint" data-tone="warn" aria-live="polite"></p>
+      </div>
+      <div class="ruler wide" data-ruler data-min="0" data-max="90" data-step="1" data-minor="2" data-major="10">
+        <label class="field-label" for="time"><span class="t" lang="en">Time underwater</span><span class="t" lang="zh-Hans">水下时间</span></label>
+        <p class="ruler-value"><input id="time" type="text" inputmode="numeric" autocomplete="off" value="40"><span>min</span></p>
+      </div>
+      <div class="pair"><p class="field-label" id="current-l"><span class="t" lang="en">Current</span><span class="t" lang="zh-Hans">水流</span></p>
+        <fieldset data-choices class="choices" aria-labelledby="current-l"><label><input type="radio" name="current" value="still" checked><span><span class="t" lang="en">Still</span><span class="t" lang="zh-Hans">平静</span></span></label><label><input type="radio" name="current" value="gentle"><span><span class="t" lang="en">Gentle</span><span class="t" lang="zh-Hans">轻微</span></span></label><label><input type="radio" name="current" value="strong"><span><span class="t" lang="en">Strong</span><span class="t" lang="zh-Hans">较强</span></span></label></fieldset></div>
+      <div class="pair"><p class="field-label" id="entry-l"><span class="t" lang="en">Entered from</span><span class="t" lang="zh-Hans">入水方式</span></p>
+        <fieldset data-choices class="choices" aria-labelledby="entry-l"><label><input type="radio" name="entry" value="boat" checked><span><span class="t" lang="en">Boat</span><span class="t" lang="zh-Hans">船潜</span></span></label><label><input type="radio" name="entry" value="shore"><span><span class="t" lang="en">Shore</span><span class="t" lang="zh-Hans">岸潜</span></span></label></fieldset></div>
+      <label class="tick wide"><input type="checkbox" checked><span><span class="t" lang="en">I have photos to add later</span><span class="t" lang="zh-Hans">之后要补照片</span></span></label>
+      <div class="actions wide">
+        <button class="action" id="save" type="submit"><span><span class="t" lang="en">Save dive</span><span class="t" lang="zh-Hans">保存记录</span></span><span class="done" aria-hidden="true"><span class="t" lang="en">Saved</span><span class="t" lang="zh-Hans">已保存</span></span></button>
+        <button class="quiet" type="reset"><span class="t" lang="en">Start over</span><span class="t" lang="zh-Hans">重新填写</span></button>
+        <span class="sr" id="saved" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="section wide-section" id="colors">
+    <div class="grid"><h2><span class="t" lang="en">Six color sets</span><span class="t" lang="zh-Hans">六套颜色</span></h2><p class="intro"><span class="t" lang="en">Each one comes from a real place and is drawn twice, for light and for dark.</span><span class="t" lang="zh-Hans">每一套都取自真实的地方，浅色和深色分别调过。</span></p></div>
+    <ul class="palettes" id="palettes"></ul>
+  </section>
+
+  <section class="section grid" id="buttons">
+    <h2><span class="t" lang="en">Five button styles</span><span class="t" lang="zh-Hans">五种按钮</span></h2>
+    <div class="body">
+      <p class="intro"><span class="t" lang="en">Pick one for a whole project. Press each to see how it answers.</span><span class="t" lang="zh-Hans">一个项目只选一种。按一下，看看它怎么回应。</span></p>
+      <ul class="styles" id="styles"></ul>
+      <h3><span class="t" lang="en">Every style has these</span><span class="t" lang="zh-Hans">每种都有这些</span></h3>
+      <dl class="kinds">
+        <div><dt><span class="t" lang="en">Small</span><span class="t" lang="zh-Hans">小号</span></dt><dd><button class="action small" type="button" data-try><span><span class="t" lang="en">Add photo</span><span class="t" lang="zh-Hans">添加照片</span></span><span class="busy" aria-hidden="true"><span class="t" lang="en">Adding</span><span class="t" lang="zh-Hans">添加中</span></span><span class="done" aria-hidden="true"><span class="t" lang="en">Added</span><span class="t" lang="zh-Hans">已添加</span></span></button></dd></div>
+        <div><dt><span class="t" lang="en">Delete</span><span class="t" lang="zh-Hans">删除</span></dt><dd><button class="action small danger" type="button" data-try><span><span class="t" lang="en">Delete dive</span><span class="t" lang="zh-Hans">删除记录</span></span><span class="busy" aria-hidden="true"><span class="t" lang="en">Deleting</span><span class="t" lang="zh-Hans">删除中</span></span><span class="done" aria-hidden="true"><span class="t" lang="en">Deleted</span><span class="t" lang="zh-Hans">已删除</span></span></button><button class="quiet danger" type="button"><span class="t" lang="en">Delete</span><span class="t" lang="zh-Hans">删除</span></button></dd></div>
+        <div><dt><span class="t" lang="en">Working</span><span class="t" lang="zh-Hans">进行中</span></dt><dd><button class="action small" type="button" data-busy aria-disabled="true"><span><span class="t" lang="en">Upload</span><span class="t" lang="zh-Hans">上传</span></span><span class="busy"><span class="t" lang="en">Uploading</span><span class="t" lang="zh-Hans">上传中</span></span></button></dd></div>
+        <div><dt><span class="t" lang="en">Unavailable</span><span class="t" lang="zh-Hans">不可用</span></dt><dd><button class="action small" type="button" disabled><span><span class="t" lang="en">Add photo</span><span class="t" lang="zh-Hans">添加照片</span></span></button><button class="quiet" type="button" disabled><span class="t" lang="en">Undo</span><span class="t" lang="zh-Hans">撤销</span></button></dd></div>
+        <div><dt><span class="t" lang="en">Quiet</span><span class="t" lang="zh-Hans">次要</span></dt><dd><button class="quiet" type="button"><span class="t" lang="en">Start over</span><span class="t" lang="zh-Hans">重新填写</span></button><button class="quiet small" type="button"><span class="t" lang="en">Show all</span><span class="t" lang="zh-Hans">显示全部</span></button></dd></div>
+        <div><dt><span class="t" lang="en">Icon</span><span class="t" lang="zh-Hans">图标</span></dt><dd class="icons"><button class="icon" type="button" data-en-label="Add" data-zh-label="添加"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><button class="icon" type="button" data-en-label="Search" data-zh-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M15.500 15.500L20.500 20.500"/></svg></button><button class="icon" type="button" data-en-label="Edit" data-zh-label="编辑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg></button><button class="icon" type="button" data-en-label="Close" data-zh-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="icon danger" type="button" data-en-label="Delete" data-zh-label="删除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section grid" id="type">
+    <h2><span class="t" lang="en">Five font sets</span><span class="t" lang="zh-Hans">五套字体</span></h2>
+    <ul class="sets body" id="sets"></ul>
+  </section>
+</main>
+
+<footer class="grid"><p class="data">Endless 0.2</p></footer>
+
+<dialog class="tide" id="edit" aria-labelledby="edit-title">
+  <form class="tide-body" method="dialog">
+    <h2 id="edit-title"><span class="t" lang="en">Edit dive</span><span class="t" lang="zh-Hans">修改记录</span></h2>
+    <div>
+      <div class="field"><label class="field-label" for="edit-site"><span class="t" lang="en">Place</span><span class="t" lang="zh-Hans">地点</span></label><input class="write" id="edit-site" type="text" autocomplete="off" required data-en-missing="Give this place a name." data-zh-missing="给这个地点起个名字。"></div>
+      <div class="ruler" data-ruler data-min="0" data-max="40" data-step="0.1" data-minor="1" data-major="10" data-limit="18">
+          <label class="field-label" for="edit-depth"><span class="t" lang="en">Deepest point</span><span class="t" lang="zh-Hans">最大深度</span></label>
+          <p class="ruler-value"><input id="edit-depth" type="text" inputmode="decimal" autocomplete="off" value="0"><span>m</span></p>
+        </div>
+      <div class="ruler" data-ruler data-min="0" data-max="90" data-step="1" data-minor="2" data-major="10">
+          <label class="field-label" for="edit-time"><span class="t" lang="en">Time underwater</span><span class="t" lang="zh-Hans">水下时间</span></label>
+          <p class="ruler-value"><input id="edit-time" type="text" inputmode="decimal" autocomplete="off" value="0"><span>min</span></p>
+        </div>
+      <div class="tide-actions"><button class="action" value="save"><span><span class="t" lang="en">Save changes</span><span class="t" lang="zh-Hans">保存修改</span></span></button><button class="quiet" value="" formnovalidate><span class="t" lang="en">Cancel</span><span class="t" lang="zh-Hans">取消</span></button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="tide" id="ask" aria-labelledby="ask-title" aria-describedby="ask-say">
+  <form class="tide-body" method="dialog">
+    <h2 id="ask-title"><span class="t" lang="en">Clear the whole log?</span><span class="t" lang="zh-Hans">清空全部记录？</span></h2>
+    <div>
+      <p class="say" id="ask-say"><span class="t" lang="en">Every dive in this list will be deleted, with its notes. This can’t be undone.</span><span class="t" lang="zh-Hans">列表里的每一次潜水和笔记都会删除，不能恢复。</span></p>
+      <div class="tide-actions"><button class="action danger" value="clear"><span><span class="t" lang="en">Clear the log</span><span class="t" lang="zh-Hans">清空记录</span></span></button><button class="quiet" value="" autofocus><span class="t" lang="en">Keep it</span><span class="t" lang="zh-Hans">留着</span></button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="tide viewer" id="viewer" data-en-label="Photo" data-zh-label="照片">
+  <form class="tide-body" method="dialog">
+    <img src="sample/img/wreck.jpg" width="1920" height="1080" data-en-alt="A wreck covered in coral, with a round opening in the hull and fish above it" data-zh-alt="长满珊瑚的沉船，船身上有一个圆形开口，几条鱼从上方游过" alt="">
+    <footer><p><span class="t" lang="en">The whole hull, from just above the hatch.</span><span class="t" lang="zh-Hans">整个船身，从舱口上方看过去。</span></p><button class="icon" value="" data-en-label="Close" data-zh-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></footer>
+  </form>
+</dialog>
+
+<div class="bar" role="region" data-en-label="Preview settings" data-zh-label="预览设置"><div>
+  <fieldset data-choices class="choices group"><legend class="sr"><span class="t" lang="en">Language</span><span class="t" lang="zh-Hans">语言</span></legend><label><input type="radio" name="s-lang" value="en"><span>English</span></label><label><input type="radio" name="s-lang" value="zh"><span>中文</span></label></fieldset>
+  <div class="field group" data-pick data-side="up">
+    <span class="field-label"><span class="t" lang="en">Color</span><span class="t" lang="zh-Hans">颜色</span></span>
+    <input type="hidden" id="s-color" name="s-color">
+    <ul>
+      <li data-value="deep"><span class="name"><i class="swatch" data-color="deep"></i><span class="t" lang="en">Deep sea</span><span class="t" lang="zh-Hans">深海</span></span><span class="note"><span class="t" lang="en">The default</span><span class="t" lang="zh-Hans">默认</span></span></li>
+      <li data-value="coral"><span class="name"><i class="swatch" data-color="coral"></i><span class="t" lang="en">Coral</span><span class="t" lang="zh-Hans">珊瑚</span></span><span class="note"><span class="t" lang="en">People, events</span><span class="t" lang="zh-Hans">人、活动</span></span></li>
+      <li data-value="kelp"><span class="name"><i class="swatch" data-color="kelp"></i><span class="t" lang="en">Kelp</span><span class="t" lang="zh-Hans">海藻</span></span><span class="note"><span class="t" lang="en">Nature, notes</span><span class="t" lang="zh-Hans">自然、笔记</span></span></li>
+      <li data-value="sand"><span class="name"><i class="swatch" data-color="sand"></i><span class="t" lang="en">Sand</span><span class="t" lang="zh-Hans">沙</span></span><span class="note"><span class="t" lang="en">Travel, family</span><span class="t" lang="zh-Hans">旅行、家庭</span></span></li>
+      <li data-value="ink"><span class="name"><i class="swatch" data-color="ink"></i><span class="t" lang="en">Ink</span><span class="t" lang="zh-Hans">墨</span></span><span class="note"><span class="t" lang="en">Writing, photos</span><span class="t" lang="zh-Hans">写作、摄影</span></span></li>
+      <li data-value="dusk"><span class="name"><i class="swatch" data-color="dusk"></i><span class="t" lang="en">Dusk</span><span class="t" lang="zh-Hans">暮</span></span><span class="note"><span class="t" lang="en">Evening, music</span><span class="t" lang="zh-Hans">夜晚、音乐</span></span></li>
+      <li data-value="radio"><span class="name"><i class="swatch" data-theme="radio"></i><span class="t" lang="en">Radio club</span><span class="t" lang="zh-Hans">无线电社</span></span><span class="note"><span class="t" lang="en">Example theme</span><span class="t" lang="zh-Hans">主题示例</span></span></li>
+    </ul>
+  </div>
+  <div class="field group" data-pick data-side="up">
+    <span class="field-label"><span class="t" lang="en">Font</span><span class="t" lang="zh-Hans">字体</span></span>
+    <input type="hidden" id="s-type" name="s-type">
+    <ul>
+          <li data-value="sea"><span class="name" data-type="sea"><span class="t" lang="en">Sea</span><span class="t" lang="zh-Hans">海</span></span><span class=note><span class="t" lang="en">Reading</span><span class="t" lang="zh-Hans">阅读</span></span></li>
+          <li data-value="neox"><span class="name" data-type="neox">NeoX</span><span class=note><span class="t" lang="en">Technology</span><span class="t" lang="zh-Hans">科技</span></span></li>
+          <li data-value="plex"><span class="name" data-type="plex">Plex</span><span class=note><span class="t" lang="en">Technology, open</span><span class="t" lang="zh-Hans">科技，开源</span></span></li>
+          <li data-value="poster"><span class="name" data-type="poster"><span class="t" lang="en">Poster</span><span class="t" lang="zh-Hans">海报</span></span><span class=note><span class="t" lang="en">Everyday apps</span><span class="t" lang="zh-Hans">日常应用</span></span></li>
+          <li data-value="letter"><span class="name" data-type="letter"><span class="t" lang="en">Letter</span><span class="t" lang="zh-Hans">信</span></span><span class=note><span class="t" lang="en">Notes, letters</span><span class="t" lang="zh-Hans">便笺、书信</span></span></li>
+    </ul>
+  </div>
+  <div class="field group" data-pick data-side="up">
+    <span class="field-label"><span class="t" lang="en">Button</span><span class="t" lang="zh-Hans">按钮</span></span>
+    <input type="hidden" id="s-button" name="s-button">
+    <ul>
+      <li data-value="water"><span class="name"><span class="t" lang="en">Water</span><span class="t" lang="zh-Hans">水</span></span><span class="note"><span class="t" lang="en">Calm</span><span class="t" lang="zh-Hans">平静</span></span></li>
+      <li data-value="seal"><span class="name"><span class="t" lang="en">Seal</span><span class="t" lang="zh-Hans">印</span></span><span class="note"><span class="t" lang="en">Handmade</span><span class="t" lang="zh-Hans">手作</span></span></li>
+      <li data-value="brush"><span class="name"><span class="t" lang="en">Brush</span><span class="t" lang="zh-Hans">笔</span></span><span class="note"><span class="t" lang="en">Expressive</span><span class="t" lang="zh-Hans">有表现力</span></span></li>
+      <li data-value="line"><span class="name"><span class="t" lang="en">Line</span><span class="t" lang="zh-Hans">线</span></span><span class="note"><span class="t" lang="en">Editorial</span><span class="t" lang="zh-Hans">刊物感</span></span></li>
+      <li data-value="gauge"><span class="name"><span class="t" lang="en">Gauge</span><span class="t" lang="zh-Hans">表</span></span><span class="note"><span class="t" lang="en">Technical</span><span class="t" lang="zh-Hans">技术感</span></span></li>
+    </ul>
+  </div>
+  <fieldset data-choices class="choices group"><legend class="sr"><span class="t" lang="en">Light or dark</span><span class="t" lang="zh-Hans">明暗</span></legend><label><input type="radio" name="s-mode" value=""><span><span class="t" lang="en">Auto</span><span class="t" lang="zh-Hans">自动</span></span></label><label><input type="radio" name="s-mode" value="light"><span><span class="t" lang="en">Light</span><span class="t" lang="zh-Hans">浅色</span></span></label><label><input type="radio" name="s-mode" value="dark"><span><span class="t" lang="en">Dark</span><span class="t" lang="zh-Hans">深色</span></span></label></fieldset>
+</div></div>
+
+<script data-inline src="components/controls.js"></script>
+<script data-inline src="components/parts.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const say = (en, zh) => (root.dataset.lang === 'zh' ? zh : en);
+
+const SETS = [
+  ['sea', 'Sea', '海', 'Reading and personal sites', '阅读、个人网站'],
+  ['neox', 'NeoX', 'NeoX', 'Technology, uses your installed copy', '科技感，使用本机字体'],
+  ['plex', 'Plex', 'Plex', 'Technology, open license', '科技感，开源授权'],
+  ['poster', 'Poster', '海报', 'Events, clubs, food and shops', '活动、社团、吃的、小店'],
+  ['letter', 'Letter', '信', 'Notes, letters and invitations', '便笺、书信、请柬'],
+];
+const COLORS = [
+  ['deep', 'Deep sea', '深海', 'White above the water, teal below it', '水面上是白，水面下是青'],
+  ['coral', 'Coral', '珊瑚', 'A reef by day, and by torch light at night', '白天的礁石，夜里手电照着的礁石'],
+  ['kelp', 'Kelp', '海藻', 'Olive blades, gold light through green water', '橄榄色的叶子，绿水里的金光'],
+  ['sand', 'Sand', '沙', 'Yellow ground with the sea behind it', '脚下是黄沙，远处是海'],
+  ['ink', 'Ink', '墨', 'Thin ink and full ink on white paper', '白纸上的淡墨和浓墨'],
+  ['dusk', 'Dusk', '暮', 'Blue haze and one band of orange', '一片蓝雾，剩一道橙'],
+];
+const both = (en, zh) => `<span class="t" lang="en">${en}</span><span class="t" lang="zh-Hans">${zh}</span>`;
+const strip = `<div class="strip" aria-hidden="true">${['accent', 'text', 'muted', 'line-strong', 'selection', 'surface', 'good', 'warn', 'danger'].map((c) => `<i style="background:var(--${c})"></i>`).join('')}</div>`;
+$('palettes').innerHTML = COLORS.map(([id, en, zh, noteEn, noteZh]) => `
+  <li>
+    <div class="half light" data-color="${id}">
+      <h3>${both(en, zh)}</h3><p>${both(noteEn, noteZh)}</p>
+      <button class="action small" type="button" data-try><span>${both('Save dive', '保存记录')}</span><span class="busy" aria-hidden="true">${both('Saving', '保存中')}</span><span class="done" aria-hidden="true">${both('Saved', '已保存')}</span></button>
+      ${strip}
+    </div>
+    <div class="half dark" data-color="${id}">
+      <p class="depth">14.2&nbsp;<span>m</span></p><p>${both('Water 28&nbsp;°C, clear to the bottom', '水温28&nbsp;°C，能看到底')}</p>
+      <button class="quiet" type="button" data-use="color:${id}"></button>
+      ${strip}
+    </div>
+  </li>`).join('');
+
+const STYLES = [
+  ['water', 'Water', '水', 'Liquid rises inside the block. Calm, and a little alive.', '水在色块里升起来。平静，又有一点生气。'],
+  ['seal', 'Seal', '印', 'A worn stamp that turns solid under your hand.', '一枚用旧的印，按下去墨就实了。'],
+  ['brush', 'Brush', '笔', 'One stroke of a wide brush, dry at the end.', '一笔刷过去，收笔处见飞白。'],
+  ['line', 'Line', '线', 'Only large type and a heavy line that moves.', '只有大字，和一条会走的粗线。'],
+  ['gauge', 'Gauge', '表', 'An instrument panel. The ticks light up in order.', '像仪表盘，刻度依次亮起。'],
+];
+$('styles').innerHTML = STYLES.map(([id, en, zh, noteEn, noteZh]) => `
+  <li>
+    <div><h3>${both(en, zh)}</h3><p>${both(noteEn, noteZh)}</p></div>
+    <button class="action" type="button" data-button="${id}" data-try><span>${both('Save dive', '保存记录')}</span><span class="busy" aria-hidden="true">${both('Saving', '保存中')}</span><span class="done" aria-hidden="true">${both('Saved', '已保存')}</span></button>
+    <button class="quiet small" type="button" data-use="button:${id}"></button>
+  </li>`).join('');
+
+/* The log. Rows are built from this list, so the page can edit, delete and restore them. */
+let dives = [
+  { site: ['The wreck', '沉船'], date: '2026-07-27', depth: 14.2, time: 38 },
+  { site: ['Coral garden, late light', '傍晚的珊瑚花园'], date: '2026-07-26', depth: 9.6, time: 46 },
+  { site: ['First day, checking weights', '第一天，试配重'], date: '2026-07-25', depth: 6, time: 31 },
+  { site: ['The wall at slack tide', '平潮时的崖壁'], date: '2026-04-12', depth: 17.5, time: 34 },
+  { site: ['House reef, before breakfast', '早饭前的家门口礁石'], date: '2026-04-11', depth: 11.3, time: 52 },
+];
+const more = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9"/></svg>';
+const depthText = (m) => ($('feet').checked ? `${Math.round(m * 3.28084)}\u00A0ft` : `${m.toFixed(1)}\u00A0m`);
+const nameOf = (dive) => dive.site[root.dataset.lang === 'zh' ? 1 : 0];
+function drawLog(added) {
+  $('log').replaceChildren(...dives.map((dive) => {
+    const row = document.createElement('tr');
+    row.dive = dive;
+    if (dive === added) row.className = 'new';
+    row.innerHTML = `<td class="main"></td><td class="soft"></td><td class="plumb"></td><td></td><td><span class="menu-of" data-menu data-align="end"><button class="icon" type="button">${more}</button><ul>
+      <li><button value="edit"><span>${say('Edit', '修改')}</span></button></li>
+      <li><button value="again"><span>${say('Log another like it', '照这个再记一次')}</span></button></li>
+      <li><button value="copy"><span>${say('Copy as text', '复制成文字')}</span></button></li>
+      <li><button value="delete" class="danger"><span>${say('Delete', '删除')}</span></button></li></ul></span></td>`;
+    const [site, date, depth, time] = row.cells;
+    site.textContent = nameOf(dive);
+    date.textContent = dive.date.replaceAll('-', '.'); date.dataset.value = dive.date;
+    depth.textContent = depthText(dive.depth); depth.dataset.value = dive.depth; depth.style.setProperty('--v', dive.depth / 20);
+    time.textContent = `${dive.time}\u00A0min`; time.dataset.value = dive.time;
+    row.querySelector('.icon').setAttribute('aria-label', say(`Actions for ${nameOf(dive)}`, `“${nameOf(dive)}”的操作`));
+    row.querySelector('.icon').dataset.flag = say('Actions', '操作');
+    row.addEventListener('choose', (e) => act(dive, e.detail));
+    return row;
+  }));
+  const none = dives.length === 0;
+  $('clear').hidden = none; $('empty').hidden = !none;
+  $('dives').querySelector('.search').hidden = none;
+  Endless.controls($('log'));
+  Endless.refresh($('dives'));
+  $('table').hidden ||= none;
+}
+/* Rows are rebuilt, so put a keyboard user back where they were. */
+const standOn = (dive) => [...$('log').rows].find((row) => row.dive === dive)?.querySelector('.icon').focus({ preventScroll: true });
+const setNumber = (id, value) => { $(id).value = value; $(id).dispatchEvent(new Event('change')); };
+async function act(dive, what) {
+  if (what === 'edit') {
+    $('edit-site').value = nameOf(dive);
+    const closed = Endless.open($('edit'));
+    setNumber('edit-depth', dive.depth); setNumber('edit-time', dive.time);
+    if (await closed !== 'save') return;
+    const site = $('edit-site').value.trim();
+    if (site !== nameOf(dive)) dive.site = [site, site];
+    dive.depth = Number($('edit-depth').value); dive.time = Number($('edit-time').value);
+    drawLog(); standOn(dive);
+    Endless.notice({ text: say('Changes saved.', '修改已保存。') });
+  } else if (what === 'again') {
+    $('site').value = nameOf(dive); setNumber('depth', dive.depth); setNumber('time', dive.time);
+    $('add').scrollIntoView({ behavior: 'smooth' }); $('site').focus({ preventScroll: true });
+  } else if (what === 'copy') {
+    const text = `${nameOf(dive)}, ${dive.date.replaceAll('-', '.')}, ${depthText(dive.depth)}, ${dive.time} min`;
+    try { await navigator.clipboard.writeText(text); Endless.notice({ text: say('Copied.', '已复制。') }); }
+    catch { Endless.notice({ text: say('Your browser blocked copying. Select the row and copy it by hand.', '浏览器不允许复制，请手动选中后复制。'), tone: 'danger' }); }
+  } else if (what === 'delete') {
+    const before = dives;
+    const rows = [...$('log').rows].map((row) => row.dive);
+    const next = rows[rows.indexOf(dive) + 1] || rows[rows.indexOf(dive) - 1];
+    dives = dives.filter((d) => d !== dive);
+    drawLog(); standOn(next);
+    Endless.notice({ text: say(`Deleted “${nameOf(dive)}”.`, `已删除“${nameOf(dive)}”。`), action: say('Undo', '撤销'), run: () => { dives = before; drawLog(dive); standOn(dive); } });
+  }
+}
+$('feet').addEventListener('change', () => drawLog());
+$('clear').addEventListener('click', async () => {
+  if (await Endless.open($('ask')) !== 'clear') return;
+  dives = []; drawLog();
+  Endless.notice({ text: say('The log is empty.', '记录已清空。') });
+});
+
+$('sets').innerHTML = SETS.map(([id, en, zh, forEn, forZh]) => `
+  <li data-type="${id}">
+    <p class="about"><b data-en="${en}" data-zh="${zh}"></b><span data-en="${forEn}" data-zh="${forZh}"></span></p>
+    <div lang="en"><p class="big">It’s quiet at 14.2&nbsp;m</p><p class="small">Breathe out, wait, and the whole ship begins to rise past you.</p></div>
+    <div lang="zh-Hans"><p class="big">水下14.2米很安静</p><p class="small">把气吐出来，等一等，整艘船就从你身边慢慢升起来。</p></div>
+    <button class="quiet small" type="button" data-use="type:${id}"></button>
+  </li>`).join('');
+
+function depthHint() {
+  $('depth-hint').textContent = parseFloat($('depth').value) > 18 ? say('Deeper than 18 m needs advanced training.', '超过18米需要进阶潜水资格。') : '';
+}
+function siteHint(show) {
+  $('site').setAttribute('aria-invalid', String(show));
+  $('site-hint').textContent = show ? say('Add a place so you can find this dive later.', '写一个地点，以后才找得到这次潜水。') : '';
+}
+
+function render() {
+  const { lang, type, color, button, mode = '' } = root.dataset;
+  document.querySelectorAll('[data-en]').forEach((el) => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll('[data-en-label]').forEach((el) => el.setAttribute('aria-label', el.dataset[lang + 'Label']));
+  document.querySelectorAll('[data-en-alt]').forEach((el) => { el.alt = el.dataset[lang + 'Alt']; });
+  document.querySelectorAll('[data-en-placeholder]').forEach((el) => { el.placeholder = el.dataset[lang + 'Placeholder']; });
+  document.querySelectorAll('[data-use]').forEach((el) => {
+    const [key, value] = el.dataset.use.split(':');
+    const on = root.dataset[key] === value;
+    el.setAttribute('aria-pressed', String(on));
+    el.textContent = on ? say('In use', '使用中') : say('Use', '使用');
+  });
+  for (const [name, value] of Object.entries({ lang, mode })) document.querySelector(`[name="s-${name}"][value="${value}"]`).checked = true;
+  $('s-type').value = type;
+  $('s-color').value = color;
+  $('s-button').value = button;
+  Endless.refresh(document.querySelector('.bar'));
+  document.title = say('Endless sample: dive log', 'Endless 示例：潜水日志');
+  drawLog();
+  depthHint();
+  if ($('site').getAttribute('aria-invalid') === 'true') siteHint(true);
+}
+function set(key, value) {
+  if (key === 'lang') setLang(value);
+  else if (value) root.dataset[key] = value;
+  else delete root.dataset[key];
+  if (root.dataset.color === 'radio') root.dataset.theme = 'radio'; else delete root.dataset.theme;
+  store.set(key, value);
+  render();
+}
+document.querySelector('.bar').addEventListener('change', (e) => set(e.target.name.slice(2), e.target.value));
+document.querySelector('main').addEventListener('click', (e) => {
+  const use = e.target.closest('[data-use]');
+  if (use) set(...use.dataset.use.split(':'));
+  const trial = e.target.closest('[data-try]');
+  if (trial) { Endless.busy(trial); setTimeout(() => { Endless.busy(trial, false); Endless.done(trial); }, 1600); }
+});
+
+$('form').addEventListener('ruler', depthHint);
+$('site').addEventListener('input', () => siteHint(false));
+$('form').addEventListener('reset', () => setTimeout(() => siteHint(false)));
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  $('saved').textContent = '';
+  const site = $('site').value.trim();
+  if (!site) { siteHint(true); $('site').focus(); return; }
+  const dive = { site: [site, site], date: $('date').value, depth: Number($('depth').value), time: Number($('time').value) };
+  dives = [dive, ...dives];
+  drawLog(dive);
+  $('site').value = '';
+  Endless.done($('save'));
+  $('saved').textContent = say('Dive saved to your list.', '已保存到列表。');
+});
+render();
+</script>
+</body>
+</html>

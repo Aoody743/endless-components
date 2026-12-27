@@ -1,0 +1,147 @@
+/* Endless base tokens. Values here must match DESIGN.md; `npm run check` compares them.
+   Themes override values, never names. */
+
+/* Color set: "deep" is the default. colors/*.css hold the others; pick one with data-color. */
+:root, [data-color='deep'] {
+  /* Color: light-dark(light, dark) */
+  --bg: light-dark(#FFFFFF, #0B2F37);
+  --surface: light-dark(#F4F7F7, #10404A);
+  --text: light-dark(#111517, #E4F2F0);
+  --text-2: light-dark(#4A5558, #B5D3D1);
+  --muted: light-dark(#647073, #8DB6B6);
+  --line: light-dark(#E4E9EA, #1E4F59);
+  --line-strong: light-dark(#7F8C8F, #6E9A9C);
+  --accent: light-dark(#0B5F73, #8FE3D6);
+  --on-accent: light-dark(#FFFFFF, #0B2F37);
+  --selection: light-dark(#D5EEF0, #1F5C66);
+  --good: light-dark(#2C6B4F, #9ADBB0);
+  --warn: light-dark(#7D5700, #F0C674);
+  --danger: light-dark(#B0382F, #FFB0A3);
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Space */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;  --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;  --space-10: 128px;
+
+  /* Layout */
+  --grid-max: 1200px;
+  --grid-gutter: 24px;
+  --grid-margin: clamp(20px, 5vw, 64px);
+  --measure: 648px;
+
+  /* Shape and controls */
+  --radius: 0;
+  --row-pad: 14px;
+
+  /* Motion */
+  --ease-buoy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-state: 200ms;
+  --dur-theme: 400ms;
+  --dur-entrance: 800ms;
+
+  /* Font set: the "sea" set is the default. fonts/*.css redefine these. */
+  --latin-title: 'Endless Fraunces';
+  --latin-read: 'Endless Crimson';
+  --latin-read-in-han: 'Endless Crimson in Han';
+  --latin-ui: 'Endless Figtree';
+  --latin-data: 'Endless Plex Mono';
+  --han-title: 'Noto Serif SC Variable', 'Songti SC';
+  --han-read: 'Noto Serif SC Variable', 'Songti SC';
+  --han-ui: 'Noto Sans SC Variable', 'PingFang SC';
+  --punct-serif: 'Endless Punct Serif';
+  --punct-sans: 'Endless Punct Sans';
+  --generic-title: serif;
+  --generic-read: serif;
+  --title-weight-en: 640;
+  --title-weight-zh: 700;
+  --title-axes: 'SOFT' 100, 'WONK' 0;
+  --read-weight-en: 480;
+  --read-weight-zh: 400;
+  --word-space-en: 0;
+}
+
+:root[data-mode='light'] { color-scheme: light; }
+:root[data-mode='dark'] { color-scheme: dark; }
+
+/* Type roles. Components read only the --font-*, --size-*, --lead-* and --track-* names.
+   English and Chinese share one reading size because the English faces are scaled
+   in fonts/*.css to match the Chinese ones. */
+:root, [data-type], :lang(en) {
+  --font-title: var(--latin-title), var(--han-title), var(--generic-title);
+  --font-read: var(--latin-read), var(--han-read), var(--generic-read);
+  --font-ui: var(--latin-ui), var(--han-ui), sans-serif;
+  --font-data: var(--latin-data), var(--han-ui), monospace;
+  --title-weight: var(--title-weight-en);
+  --read-weight: var(--read-weight-en);
+
+  --size-display: clamp(44px, 8.4vw, 112px);
+  --size-title: clamp(32px, 4.6vw, 56px);
+  --size-h2: 28px;
+  --size-h3: 21px;
+  --size-lede: 21px;
+  --size-read: 18px;
+  --size-ui: 15px;
+  --size-data: 13px;
+
+  --lead-display: 1;
+  --lead-title: 1.1;
+  --lead-h: 1.25;
+  --lead-read: 1.8;
+  --lead-ui: 1.45;
+  --track-title: -0.02em;
+  --track-read: 0;
+  --para-gap: 1em;
+}
+
+:lang(zh) {
+  --font-title: var(--punct-serif), var(--latin-title), var(--han-title), var(--generic-title);
+  --font-read: var(--punct-serif), var(--latin-read-in-han), var(--han-read), var(--generic-read);
+  --font-ui: var(--punct-sans), var(--latin-ui), var(--han-ui), sans-serif;
+  --title-weight: var(--title-weight-zh);
+  --read-weight: var(--read-weight-zh);
+
+  --size-display: clamp(38px, 7vw, 92px);
+  --size-title: clamp(28px, 4vw, 48px);
+  --size-h2: 25px;
+  --size-h3: 20px;
+  --size-lede: 20px;
+
+  --lead-display: 1.2;
+  --lead-title: 1.3;
+  --lead-h: 1.45;
+  --lead-read: 1.95;
+  --lead-ui: 1.6;
+  --track-title: 0.02em;
+  --track-read: 0.02em;
+  --para-gap: 1.15em;
+}
+
+/* Role classes. The [lang] part matters: a font-family is inherited already resolved, so a passage
+   in the other language must resolve it again to get its own punctuation. */
+.type-title, .type-title [lang] { font-family: var(--font-title); }
+.type-read, .type-read [lang] { font-family: var(--font-read); }
+.type-ui, .type-ui [lang] { font-family: var(--font-ui); }
+.type-data, .type-data [lang] { font-family: var(--font-data); }
+
+/* Language behavior that no theme may turn off */
+:lang(en) { word-spacing: var(--word-space-en); }
+:lang(zh) { word-spacing: 0; text-autospace: normal; line-break: strict; }
+:lang(zh) :is(em, cite, i) {
+  font-style: normal;
+  text-emphasis: filled dot;
+  text-emphasis-position: under right;
+}
+:lang(zh) :is(cite, i) { text-emphasis: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

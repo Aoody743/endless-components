@@ -1,0 +1,19 @@
+/* Color set: kelp
+   From: a kelp forest. Olive blades at the surface, gold light through green water below.
+   Good for: nature, notes, slow tools. */
+
+[data-color='kelp'] {
+  --bg: light-dark(#FBFCF3, #1B2B18);
+  --surface: light-dark(#F0F3DF, #273A22);
+  --text: light-dark(#171A0C, #EEF3DC);
+  --text-2: light-dark(#4B5136, #C9D3AE);
+  --muted: light-dark(#646A4B, #A3B087);
+  --line: light-dark(#E1E6CB, #36492E);
+  --line-strong: light-dark(#7D835D, #80906A);
+  --accent: light-dark(#56610A, #DDD655);
+  --on-accent: light-dark(#FFFFFF, #1B2B18);
+  --selection: light-dark(#E0E8A8, #4F5A1F);
+  --good: light-dark(#2C6B3F, #9ADB9C);
+  --warn: light-dark(#7D5200, #F2C078);
+  --danger: light-dark(#A93A28, #FFB09B);
+}

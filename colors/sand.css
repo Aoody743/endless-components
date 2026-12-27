@@ -1,0 +1,19 @@
+/* Color set: sand
+   From: a dry beach with the sea behind it. The ground is really yellow, not cream, and the accent is the blue of the water.
+   Good for: travel, family, printed things. */
+
+[data-color='sand'] {
+  --bg: light-dark(#F3DFA8, #2C2418);
+  --surface: light-dark(#EAD292, #3A3021);
+  --text: light-dark(#2A1F10, #F5E9D0);
+  --text-2: light-dark(#574730, #D8C8A8);
+  --muted: light-dark(#5F4D2E, #B8A785);
+  --line: light-dark(#DBC07F, #4A3E2C);
+  --line-strong: light-dark(#80693A, #9A8965);
+  --accent: light-dark(#0D4A86, #9CCBF2);
+  --on-accent: light-dark(#FFFFFF, #2C2418);
+  --selection: light-dark(#C4D3DC, #2F5270);
+  --good: light-dark(#1F5A3A, #A5DDB0);
+  --warn: light-dark(#6B4400, #F2C76E);
+  --danger: light-dark(#96281F, #FFB3A0);
+}

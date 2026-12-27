@@ -1,0 +1,20 @@
+/* letter: personal and literary. Newsreader with Zhuque Fangsong for titles and light Noto Serif SC for text. All OFL.
+   Fangsong is the Chinese style of letters and poems. It is drawn thin, so it is kept for large sizes. */
+@import url('./punct.css');
+@import url('../node_modules/@chinese-fonts/zqfs/dist/ZhuqueFangsong-Regular/result.css');
+@import url('../node_modules/@fontsource-variable/noto-serif-sc/index.css');
+@import url('../node_modules/@fontsource-variable/noto-sans-sc/index.css');
+
+@font-face { font-family: 'Endless Newsreader'; src: url('./latin/newsreader-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; size-adjust: 116%; }
+@font-face { font-family: 'Endless Figtree'; src: url('./latin/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 105%; }
+@font-face { font-family: 'Endless Plex Mono'; src: url('./latin/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+[data-type='letter'] {
+  --latin-title: 'Endless Newsreader'; --latin-read: 'Endless Newsreader'; --latin-read-in-han: 'Endless Newsreader'; --latin-ui: 'Endless Figtree'; --latin-data: 'Endless Plex Mono';
+  --han-title: 'Zhuque Fangsong (technical preview)', 'Noto Serif SC Variable', 'STFangsong'; --han-read: 'Noto Serif SC Variable', 'Songti SC'; --han-ui: 'Noto Sans SC Variable', 'PingFang SC';
+  --punct-serif: 'Endless Punct Serif'; --punct-sans: 'Endless Punct Sans';
+  --generic-title: serif; --generic-read: serif;
+  --title-weight-en: 400; --title-weight-zh: 400; --title-axes: normal;
+  --read-weight-en: 400; --read-weight-zh: 340;
+  --word-space-en: 0;
+}

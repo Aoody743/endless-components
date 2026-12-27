@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+site/dist/
+.claude/
+# NeoX belongs to X Academy. Its files stay on your own computer.
+[Nn]eo[Xx]*.otf
+[Nn]eo[Xx]*.ttf
+[Nn]eo[Xx]*.woff*

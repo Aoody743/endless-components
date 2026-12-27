@@ -1,0 +1,5 @@
+/* Chinese quotes, dashes and ellipses share code points with English ones.
+   These tiny files hold only the full-width Chinese forms and lead the stack under :lang(zh). */
+@font-face { font-family: 'Endless Punct Serif'; src: url('./punct/serif.woff2') format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: 'Endless Punct Sans'; src: url('./punct/sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026; }
+@font-face { font-family: 'Endless Punct Plex'; src: url('./punct/plex.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026; }
