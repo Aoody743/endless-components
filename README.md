@@ -39,8 +39,12 @@ npm run check          colors, contrast, controls and links
 
 在网站上[选一种风格](https://aoody743.github.io/endless-components/styles.html)，按“复制给 AI”，粘贴给你的 AI 就行。都不合适，就[说说你想要的](https://aoody743.github.io/endless-components/your-style.html)。
 
-## Credits
+## License and credits
 
-- Made by Aoody, who also took the photos.
-- The fonts in this repository use the SIL Open Font License. Their licenses are in `fonts/latin` and `fonts/punct`.
-- NeoX is copyright [X Academy](https://xacademy.cc). Its files are not included; the site shows it only if it is installed on your computer.
+The code and documents use the [MIT license](LICENSE): use them in anything, and keep the copyright notice. It does not cover these:
+
+- **Photos** in `sample/img`: taken by Aoody, all rights reserved. Use your own.
+- **Fonts:** SIL Open Font License. Their licenses are in `fonts/latin` and `fonts/punct`.
+- **NeoX:** copyright [X Academy](https://xacademy.cc). Its files are not included; the site shows it only if it is installed on your computer.
+
+代码和文档使用 [MIT 许可证](LICENSE)，保留版权声明就可以随意使用。照片、字体和 NeoX 不在其中：照片归 Aoody 所有，字体使用 SIL 开源字体许可证，NeoX 归 [X Academy](https://xacademy.cc) 所有。

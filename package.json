@@ -32,5 +32,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Aoody743/endless-components.git"
-  }
+  },
+  "license": "MIT"
 }
